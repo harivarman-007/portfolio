@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --text-muted: #888888;
+  --border-color: rgba(255, 255, 255, 0.12);
+  --card-bg: rgba(20, 20, 20, 0.7);
+  --theme-green: #8af5b5;
+  --green-glow: rgba(138, 245, 181, 0.2);
+}
+
+:root.light {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #131313;
+  --text-muted: #666666;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --card-bg: rgba(245, 245, 245, 0.75);
+  --theme-green: #1f6643;
+  --green-glow: rgba(31, 102, 67, 0.1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-color);
+  --color-cardbg: var(--card-bg);
+  --color-green: var(--theme-green);
+  --font-sans: var(--font-jakarta), system-ui, Arial, Helvetica, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ─── Music Player Widget — animation keyframes only (layout is inline) ─── */
+
+/* cover crossfade animations */
+.mp-cover-enter {
+  animation: mpCoverIn 0.55s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.mp-cover-exit {
+  animation: mpCoverOut 0.45s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+@keyframes mpCoverIn {
+  from { opacity: 0; transform: scale(0.92) rotate(-20deg); }
+  to   { opacity: 1; transform: scale(1)    rotate(0deg);   }
+}
+@keyframes mpCoverOut {
+  from { opacity: 1; transform: scale(1)    rotate(0deg);  }
+  to   { opacity: 0; transform: scale(1.08) rotate(20deg); }
+}
+
+/* track info transition animations */
+.mp-ti-enter {
+  opacity: 0;
+  transform: translateY(var(--dx));
+  animation: mpTiIn 0.5s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.mp-ti-exit {
+  opacity: 0;
+  animation: mpTiOut 0.45s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.mp-ti-abs {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+@keyframes mpTiIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mpTiOut {
+  to { opacity: 0; transform: translateY(var(--dx)); }
 }
